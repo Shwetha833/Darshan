@@ -1,0 +1,14 @@
+#!/bin/bash
+echo "Enter the file name:"
+read -r file
+f="$file"
+i=45
+sed '1d' "$file"
+age=$(awk -F " " '{print $3}' "$file")
+if [ "$age" -gt "$i" ]
+then
+  emp_name=$(awk -F " " '{print $1}' "$file")
+  echo "$emp_name"
+else
+  echo "No data available"
+fi
